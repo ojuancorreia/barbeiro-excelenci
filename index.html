@@ -1,218 +1,177 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juan Correia — Links</title>
-<meta name="description" content="Mentoria 360, Método 360 Online, Método 360 Presencial e eBook Barbeiro de Excelência com Juan Correia.">
-<meta name="theme-color" content="#f3f1ec">
+<meta name="description" content="Mentoria 360, Método 360 Online, Método 360 Presencial e o eBook Barbeiro de Excelência com Juan Correia.">
+<meta name="theme-color" content="#0c0f0e">
 <meta property="og:title" content="Juan Correia">
-<meta property="og:description" content="Atendimento, vendas e serviços para barbeiros.">
+<meta property="og:description" content="Mentor de barbeiros · Educador · Método 360">
 <meta property="og:image" content="https://www.juancorreia.com.br/img/juan-og.jpg">
 <meta property="og:image:width" content="640">
 <meta property="og:image:height" content="800">
-<link rel="preload" as="image" href="/img/juan-avatar.webp" type="image/webp" fetchpriority="high">
-<link rel="preload" as="font" href="/fonts/fraunces-700-nome.woff2" type="font/woff2" crossorigin>
+<link rel="icon" href="/img/capa-360-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* Fraunces 700 recortada só com as letras de "Juan Correia" (3,5 KB, hospedada no site) */
-  @font-face{
-    font-family:'Fraunces'; font-style:normal; font-weight:700; font-display:swap;
-    src:url(/fonts/fraunces-700-nome.woff2) format('woff2');
-    unicode-range:U+20,U+43,U+4A,U+61,U+65,U+69,U+6E-6F,U+72,U+75;
-  }
-  :root{
-    --bg:#f3f1ec;
-    --card:#ffffff;
-    --card-hover:#fbfaf7;
-    --accent:#1d7a57;
-    --accent-soft:rgba(47,185,133,.14);
-    --accent-glow:rgba(47,185,133,.30);
-    --ink:#121313;
-    --muted:#5d625f;
-    --line:rgba(18,19,19,.12);
-    --radius:18px;
-  }
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    margin:0; min-height:100vh;
-    background:
-      radial-gradient(ellipse 90% 45% at 50% 0%, var(--accent-soft), transparent 70%),
-      var(--bg);
-    color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
-    line-height:1.5;
-    -webkit-font-smoothing:antialiased;
-  }
-  img{display:block;max-width:100%;height:auto}
-  a{color:inherit;text-decoration:none}
-
-  .page{
-    max-width:480px; margin:0 auto;
-    padding:44px 18px calc(32px + env(safe-area-inset-bottom));
-  }
-
-  /* ---------- topo ---------- */
-  .top{text-align:center; margin-bottom:30px}
-  .avatar{
-    width:104px; height:104px; margin:0 auto 14px;
-    border-radius:50%; object-fit:cover;
-    border:3px solid var(--bg);
-    box-shadow:0 0 0 2px var(--accent), 0 10px 30px -8px var(--accent-glow);
-  }
-  .top h1{
-    font-family:'Fraunces',serif; font-weight:700;
-    font-size:1.55rem; margin:0 0 4px; letter-spacing:-.01em;
-  }
-  .top p{margin:0; color:var(--muted); font-size:.95rem}
-
-  /* ---------- botões ---------- */
-  .links{display:flex; flex-direction:column; gap:14px; margin:0; padding:0; list-style:none}
-  .link{
-    position:relative;
-    display:flex; align-items:center; gap:14px;
-    padding:16px 18px; min-height:76px;
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    box-shadow:0 6px 18px -14px rgba(18,19,19,.35);
-    transition:transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
-  }
-  .link:hover{transform:translateY(-2px); background:var(--card-hover); border-color:rgba(18,19,19,.22)}
-  .link:active{transform:scale(.985)}
-  .link:focus-visible{outline:3px solid var(--accent); outline-offset:3px}
-  .link .ico{
-    flex:none; width:44px; height:44px; border-radius:12px;
-    display:grid; place-items:center;
-    background:var(--accent-soft); color:var(--accent);
-  }
-  .link .ico svg{width:22px; height:22px}
-  .link .txt{flex:1; min-width:0}
-  .link strong{display:block; font-size:1rem; font-weight:700; line-height:1.25}
-  .link small{display:block; color:var(--muted); font-size:.84rem; margin-top:2px}
-  .link .arrow{flex:none; color:var(--muted); width:18px; height:18px}
-
-
-  /* Destaque: Método 360 Online */
-  .link.featured{
-    background:linear-gradient(135deg, rgba(143,191,171,.20), rgba(143,191,171,.05) 55%, var(--card));
-    border-color:rgba(143,191,171,.65);
-    box-shadow:0 0 0 1px rgba(143,191,171,.15), 0 12px 32px -12px var(--accent-glow);
-  }
-  .link.featured:hover{border-color:var(--accent); background:linear-gradient(135deg, rgba(143,191,171,.26), rgba(143,191,171,.08) 55%, var(--card-hover))}
-  .link.featured .ico{background:var(--accent); color:#111}
-  .link.featured small{color:var(--accent); font-weight:600}
-  .link.featured .arrow{color:var(--accent)}
-
-  /* WhatsApp */
-  .link.whats .ico{background:rgba(37,211,102,.14); color:#16a34a}
-
-  /* ---------- destaque principal ---------- */
-  .hero-card{display:block;background:#0f1110;color:#f4f5f4;border:1px solid #0f1110;border-radius:24px;overflow:hidden;box-shadow:0 28px 50px -28px rgba(18,19,19,.55);transition:transform .2s ease,box-shadow .2s ease}
-  .hero-card:hover{transform:translateY(-3px);box-shadow:0 34px 60px -28px rgba(18,19,19,.65)}
-  .hero-card:focus-visible{outline:3px solid #2fb985;outline-offset:4px}
-  .hero-img{position:relative}
-  .hero-img img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 10%}
-  .hero-img:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,17,16,0) 50%,#0f1110 100%)}
-  .badge{display:inline-block;margin-bottom:14px;background:rgba(47,185,133,.14);border:1px solid rgba(47,185,133,.35);color:#bfe9d6;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
-  .hero-body{padding:26px 22px 24px;text-align:center}
-  .kicker{display:block;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#2fb985;margin-bottom:6px}
-  .hero-body h2{font-size:1.6rem;font-weight:800;line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
-  .hero-body p{margin:0 0 20px;color:#c4c9c7;font-size:.96rem}
-  .hero-card .kicker{color:#2fb985}
-  .cta{display:flex;align-items:center;justify-content:center;gap:10px;background:#2fb985;color:#06150f;font-weight:800;font-size:clamp(.78rem,3.6vw,.92rem);letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;padding:17px 14px;border-radius:14px;animation:pulse 2.6s ease-in-out infinite}
-  .cta .arrow{color:#06150f;width:18px;height:18px}
-  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(47,185,133,.45)}50%{box-shadow:0 0 0 10px rgba(47,185,133,0)}}
-  .section-label{margin:34px 0 12px;text-align:center;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-  .links .link{min-height:66px;padding:13px 16px;background:var(--card);box-shadow:0 8px 20px -16px rgba(18,19,19,.35)}
-  .links .link:hover{background:var(--card-hover);border-color:rgba(18,19,19,.22)}
-  .minor{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:18px;color:var(--muted);font-size:.9rem;font-weight:600}
-  .minor .arrow{width:16px;height:16px}
-  .minor:hover{color:var(--ink)}
-  /* ---------- sobre ---------- */
-  .about{
-    margin-top:40px;
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:24px;
-    overflow:hidden;
-    text-align:center;
-    box-shadow:0 20px 40px -26px rgba(18,19,19,.35);
-  }
-  .about img{width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center 25%}
-  .about .body{padding:22px 22px 26px}
-  .about .label{
-    display:inline-block; margin-bottom:8px;
-    font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--accent);
-  }
-  .about h2{font-family:'Fraunces',serif; font-size:1.45rem; margin:0 0 10px}
-  .about p{color:var(--muted); font-size:.95rem; margin:0 0 12px}
-  .tags{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:16px}
-  .tags span{
-    font-size:.74rem; font-weight:600; color:var(--accent);
-    border:1px solid rgba(29,122,87,.35); border-radius:100px; padding:4px 11px;
-  }
-
-  footer{text-align:center; margin-top:34px; color:#7a7f7c; font-size:.8rem}
-
-  @media (prefers-reduced-motion:reduce){ *{transition:none!important} .cta{animation:none} }
+/*
+VOICE: sóbrio, premium, de mentor — poucas cores, muito ar
+IDEA: vitrine de barbearia de alto padrão à noite; cada item é uma vitrine com o Juan ao lado
+PICTURE: retrato do Juan esmaecido ao fundo + foto dele à direita de cada cartão
+COLOUR and TYPE: preto esverdeado, verde Método 360, branco; Manrope
+LAYOUT: coluna única de 580px, cartões empilhados, mesmo ritmo no celular
+*/
+:root{color-scheme:dark;--bg:#0b0e0d;--card:#141917;--line:rgba(255,255,255,.11);--ink:#f2f1ec;--mut:#a9b0ac;--g:#3fcf96;--g2:#1d6b52}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.bgph{position:fixed;inset:0;z-index:0;pointer-events:none;background:url(/img/juan-poltrona.jpg) no-repeat 100% 0/auto 100vh;opacity:.22;filter:grayscale(.3)}
+.bgph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 18%,rgba(11,14,13,.55) 55%,rgba(11,14,13,.2)),linear-gradient(0deg,var(--bg) 4%,transparent 45%)}
+.wrap{position:relative;z-index:1;max-width:580px;margin:0 auto;padding:26px 18px 40px}
+header{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:14px}
+.mono{width:40px;height:40px;border-radius:50%;border:1px solid var(--g);display:grid;place-items:center;font:600 14px Manrope,system-ui,sans-serif;color:var(--g);letter-spacing:.04em}
+.logo{height:60px;width:auto;display:block}
+.brand span{font-size:10.5px;letter-spacing:.28em;color:var(--mut);border-left:1px solid var(--line);padding-left:14px}
+.ig{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:border-color .2s}
+.ig:hover{border-color:var(--g)}
+.hero{text-align:center;padding:40px 0 34px}
+.eyebrow{font-size:10.5px;font-weight:600;letter-spacing:.3em;color:var(--g);margin:0}
+h1{letter-spacing:-.025em;font:600 clamp(36px,8vw,46px)/1.05 Manrope,system-ui,sans-serif;margin:14px 0 12px}
+.hero p.sub{color:var(--mut);margin:0;line-height:1.6}
+.list{display:grid;gap:16px}
+.card{position:relative;display:flex;align-items:stretch;border:1px solid var(--line);border-radius:16px;background:linear-gradient(120deg,#171d1b,#101412);overflow:hidden;min-height:190px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-2px);border-color:rgba(63,207,150,.45)}
+.txt{container-type:inline-size;position:relative;z-index:2;flex:0 1 60%;max-width:60%;padding:30px 0 28px 28px;display:flex;flex-direction:column;justify-content:center}
+.tag{font-size:10.5px;font-weight:600;letter-spacing:.2em;color:var(--g);text-transform:uppercase}
+.card h2{letter-spacing:-.02em;font:600 min(27px,7.4cqi)/1.15 Manrope,system-ui,sans-serif;margin:10px 0 16px;white-space:nowrap;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.more{display:flex;align-items:center;gap:10px;color:#d9ddd9;font-size:13.5px}
+.more::before{content:"";flex:none;width:16px;height:1px;background:currentColor;opacity:.7}
+.ph{position:absolute;inset:0 0 0 auto;width:50%;z-index:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 48%);mask-image:linear-gradient(90deg,transparent 0,#000 48%)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.arrow{position:absolute;right:16px;bottom:16px;z-index:3;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.55);display:grid;place-items:center;background:rgba(0,0,0,.25);backdrop-filter:blur(4px)}
+/* destaque */
+.feat{background:linear-gradient(115deg,#1d6b52 0%,#123f31 48%,#0d241d 100%);border-color:rgba(63,207,150,.5);min-height:220px}
+.feat .tag{color:#bff3dc}
+.price{display:inline-flex;align-items:baseline;gap:8px;margin:-4px 0 16px}
+.price s{color:#9cc8b6;font-size:13px}
+.price b{font-size:22px;font-weight:700}
+/* whatsapp */
+.wa{display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:rgba(20,25,23,.7);transition:border-color .25s}
+.wa:hover{border-color:rgba(63,207,150,.45)}
+.wa strong{display:block;font-weight:600}
+.wa small{color:var(--mut);font-size:12.5px}
+.wa .go{margin-left:auto;opacity:.8}
+/* ebook */
+.book{position:absolute;right:26px;top:50%;transform:translateY(-50%) rotate(-3deg);z-index:2;width:112px;aspect-ratio:3/4.3;border-radius:3px 8px 8px 3px;overflow:hidden;box-shadow:-10px 14px 30px rgba(0,0,0,.6),inset 3px 0 0 rgba(255,255,255,.12)}
+.book img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:brightness(.75)}
+.book i{position:absolute;inset:auto 0 0 0;padding:10px 9px;font:700 11px/1.1 Manrope,system-ui,sans-serif;font-style:normal;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent)}
+.book i em{display:block;font:600 6.5px Manrope,sans-serif;letter-spacing:.18em;color:var(--g);margin-bottom:4px;font-style:normal}
+/* quem sou */
+.about{margin-top:40px;border-top:1px solid var(--line);padding-top:34px;display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:start}
+.about img{width:120px;height:150px;object-fit:cover;object-position:50% 30%;border-radius:12px}
+.about h3{letter-spacing:-.02em;font:600 24px/1.1 Manrope,system-ui,sans-serif;margin:8px 0 10px}
+.about p{color:var(--mut);margin:0 0 10px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips span{font-size:11.5px;border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:#cfd5d1}
+footer{text-align:center;margin-top:46px;color:var(--mut);font-size:12.5px}
+footer a{color:var(--ink);font-weight:600}
+footer .mono{margin:22px auto 10px}
+footer .sig{font-size:10px;letter-spacing:.28em}
+@media(max-width:600px){
+ .card{min-height:200px}.feat{min-height:230px}
+ .txt{padding:26px 0 26px 22px;flex-basis:64%;max-width:64%}
+ .tag{letter-spacing:.14em;line-height:1.6}
+ .ph{width:52%}
+ .book{width:92px;right:18px}
+ .about{grid-template-columns:90px 1fr;gap:16px}.about img{width:90px;height:116px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main class="page">
+<div class="bgph" aria-hidden="true"></div>
+<div class="wrap">
+ <header>
+  <a class="brand" href="/360pratico/" aria-label="Método 360"><img class="logo" src="/img/metodo-360-logo.png" alt="Método 360"></a>
+  <a class="ig" href="https://www.instagram.com/ojuancorreia/" target="_blank" rel="noopener" aria-label="Instagram de Juan Correia">
+   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+  </a>
+ </header>
 
-  <header class="top">
-    <img class="avatar" src="/img/juan-avatar.webp" width="104" height="104" alt="Juan Correia" fetchpriority="high">
-    <h1>Juan Correia</h1>
-    <p>Líder de Barbeiros · Educador · Visagista</p>
-  </header>
+ <section class="hero">
+  <p class="eyebrow">MENTOR DE BARBEIROS · EDUCADOR</p>
+  <h1>Juan Correia</h1>
+  <p class="sub">Visagista e idealizador<br>do Método 360.</p>
+ </section>
 
-  <a class="hero-card" href="/360pratico/" aria-label="Conheça o Método 360 Online">
-    <div class="hero-body">
-      <span class="badge">Curso online · Acesso imediato</span>
-      <h2>Método 360 Online</h2>
-      <p>Aprenda a ampliar seus serviços, agregar valor ao atendimento e faturar mais na barbearia.</p>
-      <span class="cta">Conheça o Método 360 Online <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span>
-    </div>
+ <main class="list">
+  <a class="wa" href="https://wa.me/5541991860404?text=Ol%C3%A1%20Juan%21%20Vim%20pelo%20Instagram%20e%20quero%20falar%20com%20voc%C3%AA." target="_blank" rel="noopener">
+   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3fcf96" stroke-width="1.6"><path d="M3.5 20.5l1.2-4.3A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.5 2.5 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1.2-.5-2.3-1.6-2.8-2.8l.9-1-1-2z"/></svg>
+   <div><strong>Fale comigo no WhatsApp</strong><small>Mentoria, treinamentos e parcerias</small></div>
+   <svg class="go" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M8 7h9v9"/></svg>
   </a>
 
-  <p class="section-label">Outras formas de trabalhar comigo</p>
-  <ul class="links">
-    <li>
-      <a class="link whats" href="https://wa.me/5541991860404?text=Ol%C3%A1%20Juan%21%20Vim%20pelo%20Instagram%20e%20tenho%20interesse%20na%20Mentoria%20360.%20Quero%20saber%20como%20funciona%20e%20como%20fa%C3%A7o%20para%20entrar.">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></span>
-        <span class="txt"><strong>Mentoria individual</strong><small>Gestão, liderança e resultados</small></span>
-        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-      </a>
-    </li>
-    <li>
-      <a class="link whats" href="https://wa.me/5541991860404?text=Ol%C3%A1%20Juan%21%20Vim%20pelo%20Instagram%20e%20quero%20saber%20sobre%20o%20M%C3%A9todo%20360%20presencial%20na%20minha%20barbearia.">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></span>
-        <span class="txt"><strong>Treinamento presencial</strong><small>Eu na sua barbearia, com a sua equipe</small></span>
-        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-      </a>
-    </li>
-  </ul>
-  <a class="minor" href="/ebook/">E-books e materiais <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a>
+  <a class="card feat" href="/360pratico/">
+   <div class="txt">
+    <span class="tag">Curso online · Acesso imediato</span>
+    <h2>Método 360 Online</h2>
+    <span class="more">Conheça o curso</span>
+   </div>
+   <div class="ph"><img src="/img/juan-verde.jpg" alt="Juan Correia" style="object-position:50% 30%"></div>
+   <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+  </a>
 
-  <section class="about" aria-labelledby="sobre">
-    <img src="/img/juan.webp" width="640" height="800" alt="Juan Correia sentado em uma poltrona de couro, de camisa branca" loading="lazy" decoding="async">
-    <div class="body">
-      <span class="label">Quem sou eu</span>
-      <h2 id="sobre">Juan Correia</h2>
-      <p>Atuo na área da beleza desde 2015 e, desde 2018, sou dedicado exclusivamente ao atendimento masculino como barbeiro. Hoje sou líder geral da Barbearia John Six, responsável pelo treinamento de toda a equipe.</p>
-      <p>Sou educador em três formações reconhecidas no setor e visagista desde 2022.</p>
-      <div class="tags">
-        <span>Podium Pro</span>
-        <span>Podium Academy</span>
-        <span>Evolution Academy</span>
-        <span>Visagista</span>
-      </div>
-    </div>
-  </section>
+  <a class="card" href="https://wa.me/5541991860404?text=Ol%C3%A1%20Juan%21%20Vim%20pelo%20Instagram%20e%20tenho%20interesse%20na%20Mentoria%20360.%20Quero%20saber%20como%20funciona%20e%20como%20fa%C3%A7o%20para%20entrar." target="_blank" rel="noopener">
+   <div class="txt">
+    <span class="tag">Online · Individual</span>
+    <h2>Mentoria 360</h2>
+    <span class="more">Gestão, liderança e resultados</span>
+   </div>
+   <div class="ph"><img src="/img/juan-camiseta.jpg" alt="Juan Correia" style="object-position:50% 30%"></div>
+   <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+  </a>
 
-  <footer>© 2026 Juan Correia</footer>
+  <a class="card" href="https://wa.me/5541991860404?text=Ol%C3%A1%20Juan%21%20Vim%20pelo%20Instagram%20e%20quero%20saber%20sobre%20o%20M%C3%A9todo%20360%20presencial%20na%20minha%20barbearia." target="_blank" rel="noopener">
+   <div class="txt">
+    <span class="tag">Para barbearias</span>
+    <h2>Método 360 Presencial</h2>
+    <span class="more">Eu na sua barbearia, com sua equipe</span>
+   </div>
+   <div class="ph"><img src="/img/juan-turma-hero.webp" alt="Juan Correia ensinando uma turma de barbeiros" style="object-position:24% 30%"></div>
+   <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+  </a>
 
-</main>
+  <a class="card" href="/ebook/">
+   <div class="txt">
+    <span class="tag">Ebook digital</span>
+    <h2>Barbeiro de Excelência</h2>
+    <span class="more">Conheça o ebook</span>
+   </div>
+   <div class="book"><img src="/img/juan-poltrona.jpg" alt=""><i><em>JUAN CORREIA</em>Barbeiro de Excelência</i></div>
+  </a>
+ </main>
+
+ <section class="about">
+  <img src="/img/juan-poltrona.jpg" alt="Juan Correia sentado em uma poltrona de couro, de camisa branca">
+  <div>
+   <span class="tag">Quem sou eu</span>
+   <h3>Juan Correia</h3>
+   <p>Atuo na área da beleza desde 2015 e, desde 2018, sou dedicado exclusivamente ao atendimento masculino como barbeiro. Hoje sou líder geral da Barbearia John Six, responsável pelo treinamento de toda a equipe.</p>
+   <p>Sou educador em três formações reconhecidas no setor e visagista desde 2022.</p>
+   <div class="chips"><span>Podium Pro</span><span>Podium Academy</span><span>Evolution Academy</span><span>Visagista</span></div>
+  </div>
+ </section>
+
+ <footer>
+  <a href="https://www.instagram.com/ojuancorreia/" target="_blank" rel="noopener">@ojuancorreia</a> no Instagram
+  <div class="mono">JC</div>
+  <div class="sig">JUAN CORREIA · MÉTODO 360</div>
+  <p>© 2026 Juan Correia</p>
+ </footer>
+</div>
 </body>
 </html>
